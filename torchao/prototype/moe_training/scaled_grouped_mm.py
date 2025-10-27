@@ -36,6 +36,10 @@ from torchao.prototype.mx_formats.kernels import triton_to_mxfp8_dim0
 from torchao.prototype.mx_formats.mx_tensor import to_mx
 from torchao.prototype.mx_formats.utils import _to_mxfp8_dim1_kernel_wrapper
 
+from .fp8_block_deepgemm_sm90.fp8_block_deepgemm_sm90 import (
+    _Float8BlockwiseGroupedMM_DeepGemmSM90,
+)
+
 logger: logging.Logger = logging.getLogger(__name__)
 
 
@@ -73,6 +77,13 @@ def _quantize_then_scaled_grouped_mm(
             B_t,
             offs,
             block_size,
+            out_dtype,
+        )
+    elif scaling_type == MoEScalingType.FP8_BLOCKWISE_DEEPGEMM_SM90:
+        return _Float8BlockwiseGroupedMM_DeepGemmSM90.apply(
+            A,
+            B_t.transpose(-2, -1),
+            offs,
             out_dtype,
         )
     else:

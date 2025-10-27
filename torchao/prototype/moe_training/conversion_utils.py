@@ -20,6 +20,7 @@ logger: logging.Logger = logging.getLogger(__name__)
 class MoEScalingType(Enum):
     FP8_ROWWISE = "fp8_rowwise"
     MXFP8 = "mxfp8"
+    FP8_BLOCKWISE_DEEPGEMM_SM90 = "fp8_blockwise_deepgemm_sm90"
 
 
 class MoETrainingConfig(AOBaseConfig):
